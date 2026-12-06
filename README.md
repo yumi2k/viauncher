@@ -131,9 +131,6 @@ Old files are kept until the next start, and put straight back if anything goes 
 
 ## ⚖️ Legal
 
-> [!WARNING]
-> Windows Defender may flag the official CNF release download as `Trojan:Win32/Malgent`, a generic machine-learning label. It's a false positive: VIauncher only ever unpacks the exact file pinned to its SHA-256.
-
 - **No game files** are included or downloaded. You need your own copy.
 - **Achievement pictures** aren't bundled. VIauncher can fetch them from a public wiki if you ask it to.
 - **CNF (larp)** is licensed GPL-3.0-or-later.
