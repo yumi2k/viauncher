@@ -66,7 +66,7 @@ VIauncher is a **launcher, not an emulator**. It finds your game folder, starts 
 
    ```
    <game folder>
-   ├── game_scarlett_master.exe
+   ├── game.exe
    ├── VIauncher.exe        ← the launcher
    ├── README.txt
    └── CNF\
