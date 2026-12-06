@@ -1,117 +1,144 @@
+<div align="center">
+
+<img src="assets/icon.png" width="96" alt="VIauncher icon">
+
 # VIauncher
 
-**A Windows launcher for Xbox Series titles running on PC through the CNF (larp) or Darner runners.**
+**One window for everything around your Xbox Series titles on PC.**<br>
+Pick a runner, press Play, and let it handle the rest.
 
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d6)
-![Language](https://img.shields.io/badge/language-Rust-b7410e)
-[![Release](https://img.shields.io/github/v/release/yumi2k/viauncher?label=release&color=8a4fe8)](https://github.com/yumi2k/viauncher/releases/latest)
-![Status](https://img.shields.io/badge/status-experimental-orange)
+[![Download](https://img.shields.io/github/v/release/yumi2k/viauncher?label=download&style=for-the-badge&color=8a4fe8)](https://github.com/yumi2k/viauncher/releases/latest)
 
-VIauncher is not an emulator. It is a small front end that finds your game folder, starts the runner you pick with the right options, and keeps everything around it in one window: saves and backups, graphics settings, achievements, logs and updates. The runners do the actual work of running the game.
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d6?style=flat-square)
+![Rust](https://img.shields.io/badge/built%20with-Rust-b7410e?style=flat-square)
+![Status](https://img.shields.io/badge/status-experimental-orange?style=flat-square)
 
-This repo holds **releases only**. VIauncher checks it for updates.
+</div>
 
-## Contents
+---
 
-- [Status](#status)
-- [What it does](#what-it-does)
-- [How it works](#how-it-works)
-- [Requirements](#requirements)
-- [Install](#install)
-- [Updating](#updating)
-- [Runners](#runners)
-- [Where things are kept](#where-things-are-kept)
-- [Legal](#legal)
+VIauncher is a **launcher, not an emulator**. It finds your game folder, starts the runner you choose (**CNF** or **Darner**) with the right options, and gathers everything else in one place: saves, graphics settings, achievements, logs and updates.
 
-## Status
+> [!NOTE]
+> This repo holds **releases only**. VIauncher checks it for new versions and updates itself.
 
-Experimental, made for a small group of friends. The runners are experimental themselves; expect low frame rates, long first starts and the odd crash. No compatibility promises.
+<details>
+<summary><b>Contents</b></summary>
 
-## What it does
+- [Features](#-features)
+- [Getting started](#-getting-started)
+- [Updating](#-updating)
+- [Runners](#-runners)
+- [How it works](#%EF%B8%8F-how-it-works)
+- [Where your files live](#-where-your-files-live)
+- [Legal](#%EF%B8%8F-legal)
 
-- **Play:** one button, with the console (Series X or S), runner and key settings shown underneath, each one click from where it's set.
-- **First-start setup:** console, game folder, runner and extras in four short steps.
-- **Runners:** lists every CNF and Darner runner on the PC; one click to switch. Can install the official CNF release, checked against its pinned SHA-256.
-- **Graphics:** reads CNF's own `settings.ini` (the same file F10 edits in game), or Darner's F1 file, and lays it out with descriptions.
-- **Saves:** lists save slots by name, with backups and restore.
-- **Achievements (CNF):** unlocks and progress as the game reports them, with an optional pop-up over the game.
-- **Warm-up:** shader and pipeline cache sizes, and how long the last start-up compile took.
-- **Logs:** every run, its length and its crash log.
-- **Self-update:** finds a newer release here and installs it with one click.
+</details>
 
-## How it works
+## ✨ Features
+
+| | |
+|---|---|
+| ▶️ **Play** | One button, with your console, runner and key settings right underneath, each a click away from where it's set. |
+| 🧭 **Guided setup** | Console, game folder, runner and extras in four short steps on first start. |
+| 🧩 **Runners** | Every CNF and Darner build on your PC in one list. Switch with a click, or install the official CNF release, verified against its SHA-256. |
+| 🎨 **Graphics** | CNF's own settings (the same ones F10 edits in game) or Darner's F1 menu, laid out clearly with descriptions. |
+| 💾 **Saves** | Save slots by name, with one-click backups and restore. |
+| 🏆 **Achievements** | Unlocks and progress as you play, with an optional pop-up over the game *(CNF)*. |
+| ⚡ **Warm-up** | Shader and pipeline cache sizes, and how long the last start-up compile took. |
+| 📜 **Logs** | Every run with its length and crash report. |
+| 🔄 **Self-update** | Spots a new release and installs it for you. |
+
+## 🚀 Getting started
+
+**You'll need**
+
+- Windows 10 or 11 (64-bit) and a DirectX 12 graphics card with a recent driver
+- Your own copy of the game's Xbox Series build
+
+> [!TIP]
+> Series X mode suits PCs with **10 GB+ of video memory and 24 GB+ of RAM**. Below that, pick Series S. The setup suggests one for you.
+
+**Install**
+
+1. Download **`VIauncher-pack.zip`** from the [latest release](https://github.com/yumi2k/viauncher/releases/latest).
+2. Unzip it into your game folder, next to `game_scarlett_master.exe`:
+
+   ```
+   <game folder>
+   ├── game_scarlett_master.exe
+   ├── VIauncher.exe        ← the launcher
+   ├── README.txt
+   └── CNF\
+       └── larp.exe         ← the bundled CNF runner
+   ```
+
+3. Open **`VIauncher.exe`** and follow the setup. That's it.
+
+> [!IMPORTANT]
+> **Coming from Leonida?** Close it, unzip this pack over your game folder and open `VIauncher.exe` once. It takes over Leonida's settings and shortcuts and tidies the old files away. This is the last manual update you'll need.
+
+## 🔄 Updating
+
+When a new version is out, the **Play** page lets you know. Close the game and press **Update now** (also under *Settings → Updates*). VIauncher downloads the new pack, verifies it, swaps the files and restarts.
+
+Your saves, in-game settings, shader cache and launcher settings are **never touched** by an update.
+
+## 🧩 Runners
+
+| Runner | |
+|---|---|
+| **CNF (audio)** ⭐ | Bundled with the pack. CNF with fixed phone-call and TV audio and smoother sound when the frame rate dips. **Recommended.** |
+| **CNF (release)** | The official CNF release, unchanged. Optional: install it from *Runners → Available to install*. |
+| **Darner** | Any `darner*.exe` in your game folder is picked up automatically. Not bundled. |
+
+All CNF runners share the same saves, settings and caches, so you can switch freely without losing anything. Darner keeps its own.
+
+## ⚙️ How it works
 
 ```
 VIauncher.exe
-  ├─ reads   viauncher.json (its own settings, next to the exe)
-  ├─ starts  CNF\larp.exe run game_scarlett_master.exe   (or a darner*.exe)
-  │          with the console, stream budget and intro options you chose
-  ├─ watches the runner's log, saves and achievements while you play
-  └─ checks  github.com/yumi2k/viauncher/releases for updates
+ ├─ reads    viauncher.json            your launcher settings
+ ├─ starts   CNF\larp.exe  (or darner*.exe)
+ │           with your console, stream budget and intro choices
+ ├─ follows  the run: logs, saves, achievements
+ └─ checks   this repo for updates
 ```
 
-Updating:
+<details>
+<summary><b>What happens when you press Update now</b></summary>
 
 ```
-newer release found ─▶ download VIauncher-pack.zip
-                    ─▶ check it against VIauncher-pack.zip.sha256
-                    ─▶ unpack, swap VIauncher.exe, README.txt and CNF\ (old copies kept until the next start)
-                    ─▶ restart
+new release ─▶ download VIauncher-pack.zip
+            ─▶ verify it against VIauncher-pack.zip.sha256
+            ─▶ swap in VIauncher.exe, README.txt and CNF\
+            ─▶ restart
 ```
 
-If anything fails during the swap, the old files are put back.
+Old files are kept until the next start, and put straight back if anything goes wrong during the swap.
 
-## Requirements
+</details>
 
-- Windows 10 or 11, 64-bit
-- Your own copy of the game: the Xbox Series build folder, with `game_scarlett_master.exe` in it
-- A DirectX 12 GPU with a recent driver
-- Series X mode is suggested at 10 GB+ VRAM and 24 GB+ RAM; below that, Series S
+## 📁 Where your files live
 
-## Install
-
-1. Download `VIauncher-pack.zip` from the [latest release](https://github.com/yumi2k/viauncher/releases/latest).
-2. Unzip everything into your game folder, next to `game_scarlett_master.exe`. You should end up with:
-
-   | Path | What it is |
-   |---|---|
-   | `<game folder>\VIauncher.exe` | the launcher |
-   | `<game folder>\CNF\larp.exe` | the CNF runner from the pack |
-   | `<game folder>\README.txt` | the short version of this page |
-
-3. Start `VIauncher.exe` and follow the setup.
-
-**Coming from the old Leonida pack:** close Leonida, unzip this pack over the game folder and start `VIauncher.exe` once. It takes over Leonida's settings and shortcuts.
-
-## Updating
-
-When a newer version is out, the Play page says so. Close the game and press **Update now** (also under Settings → Updates).
-
-An update never touches your saves, your F10 settings, your shader cache or `viauncher.json`.
-
-## Runners
-
-| Runner | What it is |
+| Location | Contents |
 |---|---|
-| **CNF (audio)** | Shipped in the pack. A CNF build with fixed phone-call and TV audio, and smoother audio when the frame rate dips. Recommended. |
-| **CNF (release)** | The official CNF release, unchanged. Optional; install it from Runners → Available to install. |
-| **Darner** | Any `darner*.exe` in the game folder is listed. Not shipped here. |
-
-Every CNF runner shares the same saves, settings and caches, so switching between them loses nothing. Darner keeps its own.
-
-## Where things are kept
-
-| Path | What's there |
-|---|---|
-| `%LOCALAPPDATA%\larp` | CNF saves, `settings.ini` (F10), shader and pipeline cache, logs |
+| `%LOCALAPPDATA%\larp` | CNF saves, in-game settings (F10), shader and pipeline cache, logs |
 | `%LOCALAPPDATA%\darner` | Darner saves, F1 settings, logs |
-| `%LOCALAPPDATA%\VIauncher\runners` | the official CNF release, if installed |
+| `%LOCALAPPDATA%\VIauncher\runners` | The official CNF release, if you install it |
 | `<game folder>\viauncher.json` | VIauncher's own settings |
-| `<game folder>\achievement-icons` | achievement pictures, if you fetched them |
+| `<game folder>\achievement-icons` | Achievement pictures, if you fetch them |
 
-## Legal
+## ⚖️ Legal
 
-- No game files are included or downloaded. You need your own copy of the game.
-- Achievement pictures aren't shipped; VIauncher can fetch them from a public wiki on request.
-- CNF (larp) is licensed GPL-3.0-or-later.
-- Game names and trademarks belong to their owners. This project is not affiliated with or endorsed by any game publisher.
+> [!WARNING]
+> Windows Defender may flag the official CNF release download as `Trojan:Win32/Malgent`, a generic machine-learning label. It's a false positive: VIauncher only ever unpacks the exact file pinned to its SHA-256.
+
+- **No game files** are included or downloaded. You need your own copy.
+- **Achievement pictures** aren't bundled. VIauncher can fetch them from a public wiki if you ask it to.
+- **CNF (larp)** is licensed GPL-3.0-or-later.
+- Game names and trademarks belong to their owners. This project isn't affiliated with or endorsed by any game publisher.
+
+<div align="center">
+<sub>Made for friends, with ♥</sub>
+</div>
