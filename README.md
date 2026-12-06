@@ -21,28 +21,8 @@ VIauncher is a launcher, not an emulator. It starts the runner you choose with t
 
 This repository publishes releases. VIauncher checks it for new versions and updates itself.
 
-## A quick look
-
-<p align="center">
-  <img src="assets/screenshots/play.png" width="880" alt="The Play page: the runner and its settings at a glance, time played and the last two weeks">
-</p>
-
-<table>
-  <tr>
-    <td width="33%"><img src="assets/screenshots/runners.png" alt="Runners: every runner on the PC in one list"></td>
-    <td width="33%"><img src="assets/screenshots/settings.png" alt="Settings: the runner's own options, explained"></td>
-    <td width="33%"><img src="assets/screenshots/saves.png" alt="Saves: named slots, backups, import and export"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub><b>Runners.</b> Every runner in one list; VIauncher adapts to the one you pick.</sub></td>
-    <td align="center"><sub><b>Settings.</b> Each runner's own options, with what they do.</sub></td>
-    <td align="center"><sub><b>Saves.</b> Named slots, one-click backups, import and export.</sub></td>
-  </tr>
-</table>
-
 ## Contents
 
-- [A quick look](#a-quick-look)
 - [Features](#features)
 - [Requirements](#requirements)
 - [Installation](#installation)
