@@ -35,11 +35,12 @@ This repository publishes releases. VIauncher checks it for new versions and upd
 
 - **Play.** One button, with the runner, console mode and key settings shown underneath, each linking to where it's changed. Time played, recent sessions and achievement progress at a glance.
 - **Guided setup.** Console mode, game folder, runner and extras in four short steps on first start.
-- **Runners.** Every runner on the PC in one list. Switch with a click, see how VIauncher works with each one, and remove the ones you don't need.
-- **Settings.** Each runner's own options, laid out clearly with descriptions.
-- **Saves.** Named save slots, one-click backups, import and export, and restore.
+- **Runners.** Add a local runner, configure it and see which one Play will use. The launcher distinguishes unlinking an external runner from deleting an installed copy.
+- **Settings.** Filter categories by name or keyword. Adjust graphics, return to console defaults or restore custom settings.
+- **Saves.** Manage save slots, name and favourite backups, import saves, export ZIPs and restore backups.
+- **Photos.** Browse thumbnails, check file sizes and open the menu under each photo to reveal it in Explorer or move it to the Recycle Bin.
 - **Achievements.** Progress, gamerscore and the latest unlocks as you play, with an optional in-game notification.
-- **Warm-up.** Pipeline and cache figures taken from the runner's own logs and folders.
+- **Shader cache.** See pipeline counts, typical preparation time, recent starts and disk usage for CNF.
 - **Logs.** Every run with its length and any crash report.
 - **Self-update.** Installs new releases for you, and can roll back to the previous version.
 
@@ -48,6 +49,7 @@ This repository publishes releases. VIauncher checks it for new versions and upd
 - Windows 10 or 11, 64-bit
 - A DirectX 12 graphics card with a recent driver
 - Your own copy of the title's Xbox Series build
+- A compatible runner supplied separately
 
 Series X mode suits PCs with 10 GB or more of video memory and 24 GB or more of RAM. Below that, choose Series S. Setup recommends one for your PC.
 
@@ -59,14 +61,12 @@ Series X mode suits PCs with 10 GB or more of video memory and 24 GB or more of 
    ```
    <game folder>
    ├── VIauncher.exe        the launcher
-   ├── README.txt
-   └── CNF\
-       └── larp.exe         the bundled CNF runner
+   └── README.txt
    ```
 
-3. Open `VIauncher.exe` and follow the setup.
+3. Open `VIauncher.exe` and follow setup. To add CNF, select **Runners → Add runner** and choose a ZIP, a folder or `larp.exe`.
 
-VIauncher isn't code-signed, so Windows SmartScreen may warn the first time you open it. Choose **More info**, then **Run anyway**.
+VIauncher is unsigned. Windows SmartScreen may display a warning on first launch.
 
 ## Updating
 
@@ -76,13 +76,10 @@ Updates never touch your saves, in-game settings, shader cache or launcher setti
 
 ## Runners
 
-| Runner | |
-|---|---|
-| **CNF (audio)** | Included in the pack. CNF with corrected phone-call and TV audio, smoother sound when the frame rate dips, and achievement recording. Recommended. |
-| **CNF (release)** | The official CNF release, unchanged. Optional; install it from the Runners page, where it's verified against its SHA-256. |
-| **Darner** | Any Darner build in the game folder is detected automatically. Not included. |
+- **CNF.** VIauncher extracts ZIPs into its own runners directory. If you select a folder or executable, the runner stays in its original location. Unlinking it removes the entry and leaves the original files in place.
+- **Darner.** VIauncher detects compatible Darner builds in the game folder.
 
-All CNF runners share one set of saves, settings and caches, so you can switch between them freely. Darner keeps its own.
+Close the game before switching runners. Launcher updates leave your runners in place.
 
 ## Where your data lives
 
@@ -90,12 +87,11 @@ All CNF runners share one set of saves, settings and caches, so you can switch b
 |---|---|
 | `%LOCALAPPDATA%\larp` | CNF saves and their backups, in-game settings, shader and pipeline cache, logs |
 | `%LOCALAPPDATA%\darner` | Darner saves and their backups, settings and logs |
-| `%LOCALAPPDATA%\VIauncher\runners` | The official CNF release, if installed |
+| `%LOCALAPPDATA%\VIauncher\runners` | Runner registrations and builds installed from ZIPs |
 | `<game folder>\viauncher.json` | VIauncher's own settings |
 | `<game folder>\achievement-icons` | Achievement artwork |
 
 ## Licence and notices
 
 - No game files are included or downloaded. You need your own copy of the title.
-- CNF (larp) is licensed under GPL-3.0-or-later. Each release includes the source changes of the bundled CNF build as `cnf-audio.patch`, which applies to the official CNF source with `git apply`.
 - Titles, names and trademarks belong to their respective owners. This project is not affiliated with or endorsed by any publisher or platform holder.
